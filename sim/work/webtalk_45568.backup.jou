@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Webtalk v2017.4 (64-bit)
+# SW Build 2086221 on Fri Dec 15 20:55:39 MST 2017
+# IP Build 2085800 on Fri Dec 15 22:25:07 MST 2017
+# Start of session at: Wed Jul  1 21:36:38 2026
+# Process ID: 45568
+# Current directory: D:/vivadoproject/final_proj/sim/work
+# Command line: wbtcv.exe -mode batch -source D:/vivadoproject/final_proj/sim/work/xsim.dir/uart_snap/webtalk/xsim_webtalk.tcl -notrace
+# Log file: D:/vivadoproject/final_proj/sim/work/webtalk.log
+# Journal file: D:/vivadoproject/final_proj/sim/work\webtalk.jou
+#-----------------------------------------------------------
+source D:/vivadoproject/final_proj/sim/work/xsim.dir/uart_snap/webtalk/xsim_webtalk.tcl -notrace

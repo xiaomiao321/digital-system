@@ -1,0 +1,1 @@
+--nolog "work.uart_tx_tb" -s "uart_snap" -timescale "1ns/1ps" 
