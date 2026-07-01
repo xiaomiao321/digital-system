@@ -1,0 +1,11 @@
+0.6
+2017.4
+Dec 15 2017
+21:07:18
+D:/vivadoproject/final_proj/sim/mp3_tb.v,1782908968,verilog,,,,mp3_tb,,,,,,,,
+D:/vivadoproject/final_proj/src/baud_gen.v,1781531663,verilog,,D:/vivadoproject/final_proj/src/uart_tx.v,,baud_gen,,,,,,,,
+D:/vivadoproject/final_proj/src/debounce.v,1781532009,verilog,,D:/vivadoproject/final_proj/src/edge_detect.v,,debounce,,,,,,,,
+D:/vivadoproject/final_proj/src/edge_detect.v,1781531667,verilog,,D:/vivadoproject/final_proj/src/mp3_ctrl.v,,edge_detect,,,,,,,,
+D:/vivadoproject/final_proj/src/mp3_ctrl.v,1782909945,verilog,,D:/vivadoproject/final_proj/src/mp3_top.v,,mp3_ctrl,,,,,,,,
+D:/vivadoproject/final_proj/src/mp3_top.v,1781575786,verilog,,D:/vivadoproject/final_proj/sim/mp3_tb.v,,mp3_top,,,,,,,,
+D:/vivadoproject/final_proj/src/uart_tx.v,1781577380,verilog,,D:/vivadoproject/final_proj/src/debounce.v,,uart_tx,,,,,,,,

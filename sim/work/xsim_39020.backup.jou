@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# xsim v2017.4 (64-bit)
+# SW Build 2086221 on Fri Dec 15 20:55:39 MST 2017
+# IP Build 2085800 on Fri Dec 15 22:25:07 MST 2017
+# Start of session at: Wed Jul  1 20:32:11 2026
+# Process ID: 39020
+# Current directory: D:/vivadoproject/final_proj/sim/work
+# Command line: xsim.exe -nolog -mode tcl -source {xsim.dir/mp3_snap/xsim_script.tcl}
+# Log file: 
+# Journal file: D:/vivadoproject/final_proj/sim/work\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/mp3_snap/xsim_script.tcl
+run -all

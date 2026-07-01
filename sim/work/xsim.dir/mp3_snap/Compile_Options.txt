@@ -1,0 +1,1 @@
+--nolog "work.mp3_tb" -s "mp3_snap" -timescale "1ns/1ps" 

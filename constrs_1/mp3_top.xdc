@@ -1,0 +1,67 @@
+# ============================================================
+# mp3_top.xdc - Pin constraints for MP3-TF-16P Controller
+# Board: EGO1 (e-elements)   FPGA: XC7A35T-1CSG324C
+#
+# NOTE: The Vivado project actually reads
+#       final_proj.srcs/constrs_1/new/constrain.xdc
+#       This file is kept identical to it for reference.
+# ============================================================
+
+# ------------------------------------------------------------
+# Clock: 100 MHz system oscillator (P17)
+# ------------------------------------------------------------
+set_property PACKAGE_PIN P17 [get_ports clk]
+set_property IOSTANDARD LVCMOS33 [get_ports clk]
+create_clock -period 10.000 -name sys_clk [get_ports clk]
+
+# ------------------------------------------------------------
+# Reset: slide switch SW7 (R1), active-low.
+#   SW7 = 1 (up)   -> normal operation
+#   SW7 = 0 (down) -> hold reset
+# ------------------------------------------------------------
+set_property PACKAGE_PIN R1 [get_ports rst_n]
+set_property IOSTANDARD LVCMOS33 [get_ports rst_n]
+
+# ------------------------------------------------------------
+# Control push-buttons S0-S4 (active-high: pressed = 1)
+#   S0 (R11) -> btn_next      Next track
+#   S1 (R17) -> btn_vol_down  Volume -
+#   S2 (R15) -> btn_play      Play / Pause toggle
+#   S3 (V1)  -> btn_prev      Previous track
+#   S4 (U4)  -> btn_vol_up    Volume +
+# ------------------------------------------------------------
+set_property PACKAGE_PIN R11 [get_ports btn_next]
+set_property PACKAGE_PIN R17 [get_ports btn_vol_down]
+set_property PACKAGE_PIN R15 [get_ports btn_play]
+set_property PACKAGE_PIN V1  [get_ports btn_prev]
+set_property PACKAGE_PIN U4  [get_ports btn_vol_up]
+set_property IOSTANDARD LVCMOS33 [get_ports {btn_play btn_next btn_prev btn_vol_up btn_vol_down}]
+
+# ------------------------------------------------------------
+# UART TX to MP3-TF-16P module RX (J5 header pin 32, G17)
+# ------------------------------------------------------------
+set_property PACKAGE_PIN G17 [get_ports tx]
+set_property IOSTANDARD LVCMOS33 [get_ports tx]
+
+# ------------------------------------------------------------
+# On-board status LEDs D0..D15
+#   led[0] ready, led[1] playing, led[2] TX active,
+#   led[15:8] last YX5200 command byte
+# ------------------------------------------------------------
+set_property PACKAGE_PIN F6 [get_ports {led[0]}]
+set_property PACKAGE_PIN G4 [get_ports {led[1]}]
+set_property PACKAGE_PIN G3 [get_ports {led[2]}]
+set_property PACKAGE_PIN J4 [get_ports {led[3]}]
+set_property PACKAGE_PIN H4 [get_ports {led[4]}]
+set_property PACKAGE_PIN J3 [get_ports {led[5]}]
+set_property PACKAGE_PIN J2 [get_ports {led[6]}]
+set_property PACKAGE_PIN K2 [get_ports {led[7]}]
+set_property PACKAGE_PIN K1 [get_ports {led[8]}]
+set_property PACKAGE_PIN H6 [get_ports {led[9]}]
+set_property PACKAGE_PIN H5 [get_ports {led[10]}]
+set_property PACKAGE_PIN J5 [get_ports {led[11]}]
+set_property PACKAGE_PIN K6 [get_ports {led[12]}]
+set_property PACKAGE_PIN L1 [get_ports {led[13]}]
+set_property PACKAGE_PIN M1 [get_ports {led[14]}]
+set_property PACKAGE_PIN K3 [get_ports {led[15]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[0] led[1] led[2] led[3] led[4] led[5] led[6] led[7] led[8] led[9] led[10] led[11] led[12] led[13] led[14] led[15]}]
