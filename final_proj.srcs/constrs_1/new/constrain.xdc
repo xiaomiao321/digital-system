@@ -69,3 +69,22 @@ set_property PACKAGE_PIN L1 [get_ports {led[13]}]
 set_property PACKAGE_PIN M1 [get_ports {led[14]}]
 set_property PACKAGE_PIN K3 [get_ports {led[15]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {led[0] led[1] led[2] led[3] led[4] led[5] led[6] led[7] led[8] led[9] led[10] led[11] led[12] led[13] led[14] led[15]}]
+
+# ------------------------------------------------------------
+# 7-segment display (EGO1 display group 0) - shows track number
+#   segments  seg[0..7] = CA CB CC CD CE CF CG DP  (active-high)
+#   digit sel sel[0..3] = LED_BIT1..4              (active-high, sel[0]=leftmost)
+# ------------------------------------------------------------
+set_property PACKAGE_PIN B4 [get_ports {seg[0]}]
+set_property PACKAGE_PIN A4 [get_ports {seg[1]}]
+set_property PACKAGE_PIN A3 [get_ports {seg[2]}]
+set_property PACKAGE_PIN B1 [get_ports {seg[3]}]
+set_property PACKAGE_PIN A1 [get_ports {seg[4]}]
+set_property PACKAGE_PIN B3 [get_ports {seg[5]}]
+set_property PACKAGE_PIN B2 [get_ports {seg[6]}]
+set_property PACKAGE_PIN D5 [get_ports {seg[7]}]
+set_property PACKAGE_PIN G2 [get_ports {sel[0]}]
+set_property PACKAGE_PIN C2 [get_ports {sel[1]}]
+set_property PACKAGE_PIN C1 [get_ports {sel[2]}]
+set_property PACKAGE_PIN H1 [get_ports {sel[3]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {seg[0] seg[1] seg[2] seg[3] seg[4] seg[5] seg[6] seg[7] sel[0] sel[1] sel[2] sel[3]}]

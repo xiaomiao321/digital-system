@@ -1,7 +1,7 @@
 Copyright 1986-2017 Xilinx, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2017.4 (win64) Build 2086221 Fri Dec 15 20:55:39 MST 2017
-| Date         : Wed Jul  1 21:05:27 2026
+| Date         : Wed Jul  1 21:31:10 2026
 | Host         : xiaomiao running 64-bit major release  (build 9200)
 | Command      : report_methodology -file mp3_top_methodology_drc_routed.rpt -pb mp3_top_methodology_drc_routed.pb -rpx mp3_top_methodology_drc_routed.rpx
 | Design       : mp3_top
@@ -23,11 +23,11 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max violations: <unlimited>
-             Violations found: 23
+             Violations found: 35
 +-----------+----------+-------------------------------+------------+
 | Rule      | Severity | Description                   | Violations |
 +-----------+----------+-------------------------------+------------+
-| TIMING-18 | Warning  | Missing input or output delay | 23         |
+| TIMING-18 | Warning  | Missing input or output delay | 35         |
 +-----------+----------+-------------------------------+------------+
 
 2. REPORT DETAILS
@@ -143,6 +143,66 @@ An output delay is missing on led[9] relative to clock(s) sys_clk
 Related violations: <none>
 
 TIMING-18#23 Warning
+Missing input or output delay  
+An output delay is missing on seg[0] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#24 Warning
+Missing input or output delay  
+An output delay is missing on seg[1] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#25 Warning
+Missing input or output delay  
+An output delay is missing on seg[2] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#26 Warning
+Missing input or output delay  
+An output delay is missing on seg[3] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#27 Warning
+Missing input or output delay  
+An output delay is missing on seg[4] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#28 Warning
+Missing input or output delay  
+An output delay is missing on seg[5] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#29 Warning
+Missing input or output delay  
+An output delay is missing on seg[6] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#30 Warning
+Missing input or output delay  
+An output delay is missing on seg[7] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#31 Warning
+Missing input or output delay  
+An output delay is missing on sel[0] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#32 Warning
+Missing input or output delay  
+An output delay is missing on sel[1] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#33 Warning
+Missing input or output delay  
+An output delay is missing on sel[2] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#34 Warning
+Missing input or output delay  
+An output delay is missing on sel[3] relative to clock(s) sys_clk
+Related violations: <none>
+
+TIMING-18#35 Warning
 Missing input or output delay  
 An output delay is missing on tx relative to clock(s) sys_clk
 Related violations: <none>

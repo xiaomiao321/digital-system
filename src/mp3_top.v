@@ -2,7 +2,8 @@
 // Instantiates all sub-modules and connects them
 
 module mp3_top #(
-    parameter CLK_FREQ = 100_000_000
+    parameter CLK_FREQ  = 100_000_000,
+    parameter MAX_TRACK = 8          // set to the number of songs on your TF card
 ) (
     input  wire clk,
     input  wire rst_n,
@@ -22,9 +23,13 @@ module mp3_top #(
     //   led[0]     = ready (init done)
     //   led[1]     = playing (1) / paused (0)
     //   led[2]     = TX active (a frame is being sent)
-    //   led[7:3]   = 0 (unused)
+    //   led[7:3]   = volume bar (thermometer, 0..5 LEDs for volume 0..30)
     //   led[15:8]  = last YX5200 command byte issued
-    output wire [15:0] led
+    output wire [15:0] led,
+
+    // 4-digit 7-segment display (one EGO1 display group) showing track number
+    output wire [7:0]  seg,   // segment lines  LED0_CA..CG, DP
+    output wire [3:0]  sel    // digit-select   LED_BIT1..4
 );
 
     // =============================================
@@ -162,9 +167,12 @@ module mp3_top #(
     wire       play_led;
     wire       busy_led;
     wire [7:0] cmd_led;
+    wire [4:0] volume_level;
+    wire [7:0] track_num;
 
     mp3_ctrl #(
-        .CLK_FREQ(CLK_FREQ)
+        .CLK_FREQ (CLK_FREQ),
+        .MAX_TRACK(MAX_TRACK)
     ) u_mp3_ctrl (
         .clk         (clk),
         .rst_n       (rst_n),
@@ -179,10 +187,33 @@ module mp3_top #(
         .led_status  (ready_led),
         .play_state  (play_led),
         .tx_active   (busy_led),
-        .cur_cmd     (cmd_led)
+        .cur_cmd     (cmd_led),
+        .volume_level(volume_level),
+        .track_num   (track_num)
     );
 
+    // Volume bar: thermometer over led[7:3] (D3..D7) for volume 0..30
+    wire [4:0] vol_bar;
+    assign vol_bar[0] = (volume_level > 5'd0);
+    assign vol_bar[1] = (volume_level > 5'd6);
+    assign vol_bar[2] = (volume_level > 5'd12);
+    assign vol_bar[3] = (volume_level > 5'd18);
+    assign vol_bar[4] = (volume_level > 5'd24);
+
     // Assemble the 16-bit LED bus (see port comment for the layout)
-    assign led = {cmd_led, 5'b00000, busy_led, play_led, ready_led};
+    assign led = {cmd_led, vol_bar, busy_led, play_led, ready_led};
+
+    // =============================================
+    // 7-segment display: show current track number
+    // =============================================
+    seg7 #(
+        .CLK_FREQ(CLK_FREQ)
+    ) u_seg7 (
+        .clk  (clk),
+        .rst_n(rst_n),
+        .value({6'd0, track_num}),
+        .seg  (seg),
+        .sel  (sel)
+    );
 
 endmodule

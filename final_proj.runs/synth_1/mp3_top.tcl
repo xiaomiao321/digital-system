@@ -16,7 +16,6 @@ proc create_report { reportName command } {
     send_msg_id runtcl-5 warning "$msg"
   }
 }
-set_param xicom.use_bs_reader 1
 create_project -in_memory -part xc7a35tcsg324-1
 
 set_param project.singleFileAddWarning.threshold 0
@@ -33,6 +32,7 @@ read_verilog -library xil_defaultlib {
   D:/vivadoproject/final_proj/src/debounce.v
   D:/vivadoproject/final_proj/src/edge_detect.v
   D:/vivadoproject/final_proj/src/mp3_ctrl.v
+  D:/vivadoproject/final_proj/src/seg7.v
   D:/vivadoproject/final_proj/src/uart_tx.v
   D:/vivadoproject/final_proj/src/mp3_top.v
 }

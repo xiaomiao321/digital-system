@@ -15,7 +15,8 @@
 //   vol-  -> VOL_DOWN(0x05)   (module clamps at 0  internally)
 
 module mp3_ctrl #(
-    parameter CLK_FREQ = 100_000_000
+    parameter CLK_FREQ  = 100_000_000,
+    parameter MAX_TRACK = 8      // display track counter wraps here (set to your song count)
 ) (
     input  wire       clk,
     input  wire       rst_n,
@@ -38,7 +39,11 @@ module mp3_ctrl #(
     // Status outputs for on-board LED display (usable without the module):
     output wire       play_state,   // 1 = playing, 0 = paused
     output wire       tx_active,    // high while a frame is being sent / interval
-    output wire [7:0] cur_cmd       // last command byte issued (YX5200 code)
+    output wire [7:0] cur_cmd,      // last command byte issued (YX5200 code)
+
+    // Live values for on-board display
+    output wire [4:0] volume_level, // current volume 0..30  (drives the LED bar)
+    output wire [7:0] track_num     // current track number  (drives the 7-seg)
 );
 
     // =============================================
@@ -84,6 +89,11 @@ module mp3_ctrl #(
     // Local best-effort guess of module play state (no RX feedback line):
     //   1 = playing, 0 = paused/stopped.  Used for the play/pause toggle.
     reg       playing;
+
+    // Local mirrors of module state, kept in sync with the commands we send,
+    // purely to drive the on-board display (no RX feedback available):
+    reg [4:0] volume;   // 0..30, mirrors module volume
+    reg [7:0] track;    // 1..MAX_TRACK, current track number
 
     // ---------------------------------------------------------------
     // Sticky button-request latches (set by edge pulses, cleared when
@@ -156,11 +166,13 @@ module mp3_ctrl #(
     // =============================================
     // Status taps for the on-board LED display
     // =============================================
-    assign play_state = playing;
-    assign cur_cmd    = cmd;
-    assign tx_active  = (state == S_SEND) ||
-                        (state == S_WAIT_TX) ||
-                        (state == S_INTERVAL);
+    assign play_state   = playing;
+    assign cur_cmd      = cmd;
+    assign tx_active    = (state == S_SEND) ||
+                          (state == S_WAIT_TX) ||
+                          (state == S_INTERVAL);
+    assign volume_level = volume;
+    assign track_num    = track;
 
     // =============================================
     // Single sequential FSM
@@ -174,6 +186,8 @@ module mp3_ctrl #(
             dh           <= 8'd0;
             dl           <= 8'd0;
             playing      <= 1'b0;
+            volume       <= INIT_VOL[4:0];   // 15
+            track        <= FIRST_TRK;       // 1
             req_play     <= 1'b0;
             req_next     <= 1'b0;
             req_prev     <= 1'b0;
@@ -314,6 +328,8 @@ module mp3_ctrl #(
                         dh       <= 8'd0;
                         dl       <= 8'd0;
                         playing  <= 1'b1;
+                        // advance display track (wrap at MAX_TRACK)
+                        track    <= (track < MAX_TRACK) ? (track + 8'd1) : 8'd1;
                         state    <= S_SEND;
                     end else if (req_prev) begin
                         req_prev <= 1'b0;
@@ -321,18 +337,22 @@ module mp3_ctrl #(
                         dh       <= 8'd0;
                         dl       <= 8'd0;
                         playing  <= 1'b1;
+                        // step back display track (wrap to MAX_TRACK)
+                        track    <= (track > 8'd1) ? (track - 8'd1) : MAX_TRACK[7:0];
                         state    <= S_SEND;
                     end else if (req_vup) begin
                         req_vup <= 1'b0;
                         cmd     <= CMD_VOL_UP;   // module clamps at 30
                         dh      <= 8'd0;
                         dl      <= 8'd0;
+                        volume  <= (volume < 5'd30) ? (volume + 5'd1) : 5'd30;
                         state   <= S_SEND;
                     end else if (req_vdn) begin
                         req_vdn <= 1'b0;
                         cmd     <= CMD_VOL_DOWN; // module clamps at 0
                         dh      <= 8'd0;
                         dl      <= 8'd0;
+                        volume  <= (volume > 5'd0) ? (volume - 5'd1) : 5'd0;
                         state   <= S_SEND;
                     end
                 end

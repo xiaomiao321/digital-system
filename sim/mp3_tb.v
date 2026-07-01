@@ -24,8 +24,10 @@ module mp3_tb;
     reg  btn_play, btn_next, btn_prev, btn_vol_up, btn_vol_down;
     wire tx;
     wire [15:0] led;
+    wire [7:0]  seg;
+    wire [3:0]  sel;
 
-    mp3_top #(.CLK_FREQ(SIMFREQ)) dut (
+    mp3_top #(.CLK_FREQ(SIMFREQ), .MAX_TRACK(8)) dut (
         .clk         (clk),
         .rst_n       (rst_n),
         .btn_play    (btn_play),
@@ -34,7 +36,9 @@ module mp3_tb;
         .btn_vol_up  (btn_vol_up),
         .btn_vol_down(btn_vol_down),
         .tx          (tx),
-        .led         (led)
+        .led         (led),
+        .seg         (seg),
+        .sel         (sel)
     );
 
     // ---- clock ----
@@ -82,6 +86,30 @@ module mp3_tb;
             repeat (3000) @(posedge clk);   // > debounce window (1920 cyc)
             btn_play=0; btn_next=0; btn_prev=0; btn_vol_up=0; btn_vol_down=0;
             repeat (15000) @(posedge clk);  // frame + interval + debounce clear
+        end
+    endtask
+
+    // Confirm the 7-seg scanner cycles through all four digit-selects
+    task check_seg_scanning;
+        reg [3:0] seen;
+        integer   k;
+        begin
+            seen = 4'b0000;
+            for (k = 0; k < 8; k = k + 1) begin
+                case (sel)
+                    4'b0001: seen[0] = 1'b1;
+                    4'b0010: seen[1] = 1'b1;
+                    4'b0100: seen[2] = 1'b1;
+                    4'b1000: seen[3] = 1'b1;
+                    default: ;
+                endcase
+                repeat (60) @(posedge clk);
+            end
+            if (seen !== 4'b1111) begin
+                errors = errors + 1;
+                $display("  ** 7-seg not scanning all 4 digits, saw sel-set = %b", seen);
+            end else
+                $display("  7-seg scanning OK (all 4 digit-selects active)");
         end
     endtask
 
@@ -155,14 +183,27 @@ module mp3_tb;
         if (led[1] !== 1'b0) begin errors=errors+1; $display("  ** after 1st play tap, led[1] should be 0 (paused)"); end
         press(0);   // play -> PLAY
         if (led[1] !== 1'b1) begin errors=errors+1; $display("  ** after 2nd play tap, led[1] should be 1 (playing)"); end
-        press(1);   // next
-        press(2);   // prev
-        press(3);   // vol +
-        press(4);   // vol -
+        press(1);   // next  -> track 1->2
+        if (dut.u_mp3_ctrl.track !== 8'd2) begin errors=errors+1; $display("  ** track should be 2 after next, got %0d", dut.u_mp3_ctrl.track); end
+        press(2);   // prev  -> track 2->1
+        if (dut.u_mp3_ctrl.track !== 8'd1) begin errors=errors+1; $display("  ** track should be 1 after prev, got %0d", dut.u_mp3_ctrl.track); end
+        press(3);   // vol + -> 15->16
+        if (dut.u_mp3_ctrl.volume !== 5'd16) begin errors=errors+1; $display("  ** volume should be 16 after vol+, got %0d", dut.u_mp3_ctrl.volume); end
+        press(4);   // vol - -> 16->15
+        if (dut.u_mp3_ctrl.volume !== 5'd15) begin errors=errors+1; $display("  ** volume should be 15 after vol-, got %0d", dut.u_mp3_ctrl.volume); end
 
         repeat (2000) @(posedge clk);
-        $display("  end state: playing(led[1])=%b  cmd(led[15:8])=0x%02h", led[1], led[15:8]);
+        $display("  end state: playing(led[1])=%b  cmd(led[15:8])=0x%02h  vol=%0d  track=%0d",
+                 led[1], led[15:8], dut.u_mp3_ctrl.volume, dut.u_mp3_ctrl.track);
         if (led[15:8] !== 8'h05) begin errors=errors+1; $display("  ** led[15:8] should be 0x05 (VOL_DOWN) at end"); end
+        // volume bar over led[7:3]: volume 15 -> D3,D4,D5 on -> 5'b00111
+        if (led[7:3] !== 5'b00111) begin errors=errors+1; $display("  ** volume bar led[7:3] should be 00111 at vol 15, got %b", led[7:3]); end
+
+        // track wrap-around: prev at track 1 should wrap to MAX_TRACK (8)
+        press(2);
+        if (dut.u_mp3_ctrl.track !== 8'd8) begin errors=errors+1; $display("  ** track wrap: prev at 1 should give 8, got %0d", dut.u_mp3_ctrl.track); end
+        // and the 7-seg scanner should be cycling digits (sel not stuck)
+        check_seg_scanning;
 
         // ---- scoreboard ----
         $display("\n==== Captured %0d bytes (%0d frames) ====", cap_n, cap_n/10);

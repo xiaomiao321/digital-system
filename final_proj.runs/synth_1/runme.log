@@ -14,12 +14,13 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: Launching helper process for spawning children vivado processes
-INFO: Helper process launched with PID 45480 
+INFO: Helper process launched with PID 53116 
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 347.004 ; gain = 103.598
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 346.777 ; gain = 103.645
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'mp3_top' [D:/vivadoproject/final_proj/src/mp3_top.v:4]
 	Parameter CLK_FREQ bound to: 100000000 - type: integer 
+	Parameter MAX_TRACK bound to: 8 - type: integer 
 INFO: [Synth 8-638] synthesizing module 'baud_gen' [D:/vivadoproject/final_proj/src/baud_gen.v:4]
 	Parameter CLK_FREQ bound to: 100000000 - type: integer 
 	Parameter BAUD bound to: 9600 - type: integer 
@@ -47,6 +48,7 @@ INFO: [Synth 8-638] synthesizing module 'uart_tx' [D:/vivadoproject/final_proj/s
 INFO: [Synth 8-256] done synthesizing module 'uart_tx' (4#1) [D:/vivadoproject/final_proj/src/uart_tx.v:3]
 INFO: [Synth 8-638] synthesizing module 'mp3_ctrl' [D:/vivadoproject/final_proj/src/mp3_ctrl.v:17]
 	Parameter CLK_FREQ bound to: 100000000 - type: integer 
+	Parameter MAX_TRACK bound to: 8 - type: integer 
 	Parameter CMD_NEXT bound to: 8'b00000001 
 	Parameter CMD_PREV bound to: 8'b00000010 
 	Parameter CMD_PLAY_TRK bound to: 8'b00000011 
@@ -69,14 +71,15 @@ INFO: [Synth 8-638] synthesizing module 'mp3_ctrl' [D:/vivadoproject/final_proj/
 	Parameter INIT_WAIT_MAX bound to: 200000000 - type: integer 
 	Parameter INTERVAL_MAX bound to: 10000000 - type: integer 
 INFO: [Synth 8-256] done synthesizing module 'mp3_ctrl' (5#1) [D:/vivadoproject/final_proj/src/mp3_ctrl.v:17]
-INFO: [Synth 8-256] done synthesizing module 'mp3_top' (6#1) [D:/vivadoproject/final_proj/src/mp3_top.v:4]
-WARNING: [Synth 8-3917] design mp3_top has port led[7] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[6] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[5] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[4] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[3] driven by constant 0
+INFO: [Synth 8-638] synthesizing module 'seg7' [D:/vivadoproject/final_proj/src/seg7.v:13]
+	Parameter CLK_FREQ bound to: 100000000 - type: integer 
+	Parameter SEG_ON bound to: 1'b1 
+	Parameter SEL_ON bound to: 1'b1 
+	Parameter DWELL bound to: 50000 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'seg7' (6#1) [D:/vivadoproject/final_proj/src/seg7.v:13]
+INFO: [Synth 8-256] done synthesizing module 'mp3_top' (7#1) [D:/vivadoproject/final_proj/src/mp3_top.v:4]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 398.598 ; gain = 155.191
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 399.016 ; gain = 155.883
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -86,7 +89,7 @@ Report Check Netlist:
 |1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
 +------+------------------+-------+---------+-------+------------------+
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 398.598 ; gain = 155.191
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 399.016 ; gain = 155.883
 ---------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xc7a35tcsg324-1
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -102,28 +105,28 @@ Completed Processing XDC Constraints
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 736.094 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 737.945 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 736.094 ; gain = 492.688
+Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:24 . Memory (MB): peak = 737.945 ; gain = 494.812
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 736.094 ; gain = 492.688
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:24 . Memory (MB): peak = 737.945 ; gain = 494.812
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 736.094 ; gain = 492.688
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:24 . Memory (MB): peak = 737.945 ; gain = 494.812
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-5545] ROM "cnt" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
 INFO: [Synth 8-5545] ROM "baud_tick" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_tx'
 INFO: [Synth 8-5544] ROM "tx_busy" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
-INFO: [Synth 8-41] '+' operator could not be merged with '+' operator due to loss of accuracy [D:/vivadoproject/final_proj/src/mp3_ctrl.v:133]
+INFO: [Synth 8-41] '+' operator could not be merged with '+' operator due to loss of accuracy [D:/vivadoproject/final_proj/src/mp3_ctrl.v:143]
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'mp3_ctrl'
 INFO: [Synth 8-5544] ROM "init_step" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
 INFO: [Synth 8-5544] ROM "init_cnt" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
@@ -140,6 +143,7 @@ INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address si
 INFO: [Synth 8-5544] ROM "cmd" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
 INFO: [Synth 8-5544] ROM "cmd" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
 INFO: [Synth 8-5544] ROM "cmd" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+WARNING: [Synth 8-6014] Unused sequential element cnt_reg was removed.  [D:/vivadoproject/final_proj/src/seg7.v:34]
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -167,7 +171,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mp3_ctrl'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:30 . Memory (MB): peak = 736.094 ; gain = 492.688
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:25 . Memory (MB): peak = 737.945 ; gain = 494.812
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -186,13 +190,16 @@ Detailed RTL Component Info :
 	   2 Input     21 Bit       Adders := 5     
 	   2 Input     16 Bit       Adders := 1     
 	   4 Input     11 Bit       Adders := 1     
-	   2 Input      4 Bit       Adders := 1     
-	   2 Input      2 Bit       Adders := 1     
+	   2 Input      8 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 2     
+	   2 Input      4 Bit       Adders := 2     
+	   2 Input      2 Bit       Adders := 2     
 +---Registers : 
 	               32 Bit    Registers := 8     
-	                8 Bit    Registers := 5     
+	                8 Bit    Registers := 6     
+	                5 Bit    Registers := 1     
 	                4 Bit    Registers := 1     
-	                2 Bit    Registers := 1     
+	                2 Bit    Registers := 2     
 	                1 Bit    Registers := 35    
 +---Muxes : 
 	   2 Input     32 Bit        Muxes := 1     
@@ -200,19 +207,23 @@ Detailed RTL Component Info :
 	   2 Input     28 Bit        Muxes := 1     
 	   2 Input     24 Bit        Muxes := 1     
 	   2 Input     21 Bit        Muxes := 10    
-	   2 Input      8 Bit        Muxes := 4     
+	   2 Input      8 Bit        Muxes := 6     
 	   5 Input      8 Bit        Muxes := 2     
+	  12 Input      7 Bit        Muxes := 1     
+	   2 Input      5 Bit        Muxes := 3     
 	   3 Input      4 Bit        Muxes := 1     
-	   2 Input      4 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 2     
 	   5 Input      4 Bit        Muxes := 1     
+	   4 Input      4 Bit        Muxes := 2     
 	   4 Input      3 Bit        Muxes := 1     
 	   8 Input      3 Bit        Muxes := 1     
 	   2 Input      2 Bit        Muxes := 1     
 	   5 Input      2 Bit        Muxes := 1     
-	   2 Input      1 Bit        Muxes := 23    
+	   2 Input      1 Bit        Muxes := 28    
 	  11 Input      1 Bit        Muxes := 3     
-	   5 Input      1 Bit        Muxes := 25    
+	   5 Input      1 Bit        Muxes := 26    
 	   6 Input      1 Bit        Muxes := 1     
+	   4 Input      1 Bit        Muxes := 1     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -256,11 +267,14 @@ Detailed RTL Component Info :
 	   2 Input     24 Bit       Adders := 1     
 	   2 Input     16 Bit       Adders := 1     
 	   4 Input     11 Bit       Adders := 1     
-	   2 Input      4 Bit       Adders := 1     
+	   2 Input      8 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 2     
+	   2 Input      4 Bit       Adders := 2     
 	   2 Input      2 Bit       Adders := 1     
 +---Registers : 
 	               32 Bit    Registers := 2     
-	                8 Bit    Registers := 4     
+	                8 Bit    Registers := 5     
+	                5 Bit    Registers := 1     
 	                4 Bit    Registers := 1     
 	                2 Bit    Registers := 1     
 	                1 Bit    Registers := 9     
@@ -268,18 +282,29 @@ Detailed RTL Component Info :
 	   5 Input     32 Bit        Muxes := 1     
 	   2 Input     28 Bit        Muxes := 1     
 	   2 Input     24 Bit        Muxes := 1     
-	   2 Input      8 Bit        Muxes := 4     
+	   2 Input      8 Bit        Muxes := 6     
 	   5 Input      8 Bit        Muxes := 2     
+	   2 Input      5 Bit        Muxes := 3     
 	   3 Input      4 Bit        Muxes := 1     
-	   2 Input      4 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 2     
 	   5 Input      4 Bit        Muxes := 1     
 	   4 Input      3 Bit        Muxes := 1     
 	   8 Input      3 Bit        Muxes := 1     
 	   2 Input      2 Bit        Muxes := 1     
 	   5 Input      2 Bit        Muxes := 1     
-	   5 Input      1 Bit        Muxes := 25    
-	   2 Input      1 Bit        Muxes := 22    
+	   2 Input      1 Bit        Muxes := 27    
+	   5 Input      1 Bit        Muxes := 26    
 	   6 Input      1 Bit        Muxes := 1     
+Module seg7 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      2 Bit       Adders := 1     
++---Registers : 
+	                2 Bit    Registers := 1     
++---Muxes : 
+	  12 Input      7 Bit        Muxes := 1     
+	   4 Input      4 Bit        Muxes := 2     
+	   4 Input      1 Bit        Muxes := 1     
 ---------------------------------------------------------------------------------
 Finished RTL Hierarchical Component Statistics
 ---------------------------------------------------------------------------------
@@ -295,68 +320,64 @@ Finished Part Resource Summary
 ---------------------------------------------------------------------------------
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-5545] ROM "u_baud_gen/cnt" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
-INFO: [Synth 8-5545] ROM "u_baud_gen/baud_tick" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
-WARNING: [Synth 8-3917] design mp3_top has port led[7] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[6] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[5] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[4] driven by constant 0
-WARNING: [Synth 8-3917] design mp3_top has port led[3] driven by constant 0
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[31]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[30]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[29]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[27]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[28]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[21]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[22]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[23]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[24]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[25]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[26]' (FDC) to 'u_deb_vol_down/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[31]' (FDC) to 'u_deb_vol_down/cnt_reg[30]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[30]' (FDC) to 'u_deb_vol_down/cnt_reg[29]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[29]' (FDC) to 'u_deb_vol_down/cnt_reg[28]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[27]' (FDC) to 'u_deb_vol_down/cnt_reg[28]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[28]' (FDC) to 'u_deb_vol_down/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[21]' (FDC) to 'u_deb_vol_down/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[22]' (FDC) to 'u_deb_vol_down/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[23]' (FDC) to 'u_deb_vol_down/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[24]' (FDC) to 'u_deb_vol_down/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[25]' (FDC) to 'u_deb_vol_down/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[26]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[31]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[30]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[29]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[27]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[28]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[21]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[22]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[23]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[24]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[25]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[26]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[31]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[30]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[29]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[27]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[28]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[21]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[22]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[23]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[24]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[25]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[26]' (FDC) to 'u_deb_vol_up/cnt_reg[31]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[31]' (FDC) to 'u_deb_vol_up/cnt_reg[30]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[30]' (FDC) to 'u_deb_vol_up/cnt_reg[29]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[29]' (FDC) to 'u_deb_vol_up/cnt_reg[28]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[27]' (FDC) to 'u_deb_vol_up/cnt_reg[28]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[28]' (FDC) to 'u_deb_vol_up/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[21]' (FDC) to 'u_deb_vol_up/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[22]' (FDC) to 'u_deb_vol_up/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[23]' (FDC) to 'u_deb_vol_up/cnt_reg[26]'
-INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[24]' (FDC) to 'u_deb_vol_up/cnt_reg[26]'
+INFO: [Synth 8-5545] ROM "cnt" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "baud_tick" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+WARNING: [Synth 8-6014] Unused sequential element cnt_reg was removed.  [D:/vivadoproject/final_proj/src/seg7.v:34]
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[31]' (FDC) to 'u_deb_play/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[30]' (FDC) to 'u_deb_play/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[29]' (FDC) to 'u_deb_play/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[27]' (FDC) to 'u_deb_play/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[28]' (FDC) to 'u_deb_play/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[21]' (FDC) to 'u_deb_play/cnt_reg[22]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[22]' (FDC) to 'u_deb_play/cnt_reg[23]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[23]' (FDC) to 'u_deb_play/cnt_reg[24]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[24]' (FDC) to 'u_deb_play/cnt_reg[25]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[25]' (FDC) to 'u_deb_play/cnt_reg[26]'
+INFO: [Synth 8-3886] merging instance 'u_deb_play/cnt_reg[26]' (FDC) to 'u_deb_next/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[31]' (FDC) to 'u_deb_next/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[30]' (FDC) to 'u_deb_next/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[29]' (FDC) to 'u_deb_next/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[27]' (FDC) to 'u_deb_next/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[28]' (FDC) to 'u_deb_next/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[21]' (FDC) to 'u_deb_next/cnt_reg[22]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[22]' (FDC) to 'u_deb_next/cnt_reg[23]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[23]' (FDC) to 'u_deb_next/cnt_reg[24]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[24]' (FDC) to 'u_deb_next/cnt_reg[25]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[25]' (FDC) to 'u_deb_next/cnt_reg[26]'
+INFO: [Synth 8-3886] merging instance 'u_deb_next/cnt_reg[26]' (FDC) to 'u_deb_prev/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[31]' (FDC) to 'u_deb_prev/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[30]' (FDC) to 'u_deb_prev/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[29]' (FDC) to 'u_deb_prev/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[27]' (FDC) to 'u_deb_prev/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[28]' (FDC) to 'u_deb_prev/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[21]' (FDC) to 'u_deb_prev/cnt_reg[22]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[22]' (FDC) to 'u_deb_prev/cnt_reg[23]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[23]' (FDC) to 'u_deb_prev/cnt_reg[24]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[24]' (FDC) to 'u_deb_prev/cnt_reg[25]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[25]' (FDC) to 'u_deb_prev/cnt_reg[26]'
+INFO: [Synth 8-3886] merging instance 'u_deb_prev/cnt_reg[26]' (FDC) to 'u_deb_vol_up/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[31]' (FDC) to 'u_deb_vol_up/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[30]' (FDC) to 'u_deb_vol_up/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[29]' (FDC) to 'u_deb_vol_up/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[27]' (FDC) to 'u_deb_vol_up/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[28]' (FDC) to 'u_deb_vol_up/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[21]' (FDC) to 'u_deb_vol_up/cnt_reg[22]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[22]' (FDC) to 'u_deb_vol_up/cnt_reg[23]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[23]' (FDC) to 'u_deb_vol_up/cnt_reg[24]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[24]' (FDC) to 'u_deb_vol_up/cnt_reg[25]'
 INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[25]' (FDC) to 'u_deb_vol_up/cnt_reg[26]'
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (\u_deb_vol_up/cnt_reg[26] )
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_up/cnt_reg[26]' (FDC) to 'u_deb_vol_down/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[31]' (FDC) to 'u_deb_vol_down/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[30]' (FDC) to 'u_deb_vol_down/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[29]' (FDC) to 'u_deb_vol_down/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[27]' (FDC) to 'u_deb_vol_down/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[28]' (FDC) to 'u_deb_vol_down/cnt_reg[21]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[21]' (FDC) to 'u_deb_vol_down/cnt_reg[22]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[22]' (FDC) to 'u_deb_vol_down/cnt_reg[23]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[23]' (FDC) to 'u_deb_vol_down/cnt_reg[24]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[24]' (FDC) to 'u_deb_vol_down/cnt_reg[25]'
+INFO: [Synth 8-3886] merging instance 'u_deb_vol_down/cnt_reg[25]' (FDC) to 'u_deb_vol_down/cnt_reg[26]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\u_deb_vol_down/cnt_reg[26] )
 INFO: [Synth 8-3886] merging instance 'u_mp3_ctrl/dh_reg[1]' (FDCE) to 'u_mp3_ctrl/dh_reg[0]'
 INFO: [Synth 8-3886] merging instance 'u_mp3_ctrl/dl_reg[2]' (FDCE) to 'u_mp3_ctrl/dl_reg[3]'
 INFO: [Synth 8-3886] merging instance 'u_mp3_ctrl/dh_reg[2]' (FDCE) to 'u_mp3_ctrl/dh_reg[0]'
@@ -388,10 +409,26 @@ INFO: [Synth 8-3886] merging instance 'u_mp3_ctrl/cmd_reg[6]' (FDCE) to 'u_mp3_c
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\u_mp3_ctrl/cmd_reg[7] )
 WARNING: [Synth 8-3332] Sequential element (u_mp3_ctrl/init_cnt_reg[30]) is unused and will be removed from module mp3_top.
 WARNING: [Synth 8-3332] Sequential element (u_mp3_ctrl/interval_cnt_reg[30]) is unused and will be removed from module mp3_top.
-WARNING: [Synth 8-3332] Sequential element (u_deb_vol_up/cnt_reg[26]) is unused and will be removed from module mp3_top.
 WARNING: [Synth 8-3332] Sequential element (u_mp3_ctrl/cmd_reg[7]) is unused and will be removed from module mp3_top.
+WARNING: [Synth 8-3332] Sequential element (u_deb_vol_down/cnt_reg[26]) is unused and will be removed from module mp3_top.
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[25]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[24]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[18]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[22]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[27]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[29]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[26]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[30]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[17]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[28]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[19]' (FDC) to 'i_26/u_seg7/cnt_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[31]' (FDC) to 'i_26/u_seg7/cnt_reg[23]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[21]' (FDC) to 'i_26/u_seg7/cnt_reg[23]'
+INFO: [Synth 8-3886] merging instance 'i_26/u_seg7/cnt_reg[20]' (FDC) to 'i_26/u_seg7/cnt_reg[23]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (i_26/\u_seg7/cnt_reg[23] )
+WARNING: [Synth 8-3332] Sequential element (u_seg7/cnt_reg[23]) is unused and will be removed from module mp3_top.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:20 ; elapsed = 00:00:32 . Memory (MB): peak = 736.094 ; gain = 492.688
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:17 ; elapsed = 00:00:27 . Memory (MB): peak = 737.945 ; gain = 494.812
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -403,13 +440,13 @@ Report RTL Partitions:
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:27 ; elapsed = 00:00:41 . Memory (MB): peak = 736.094 ; gain = 492.688
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:32 . Memory (MB): peak = 737.945 ; gain = 494.812
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:42 . Memory (MB): peak = 748.969 ; gain = 505.562
+Finished Timing Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:33 . Memory (MB): peak = 756.812 ; gain = 513.680
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -421,7 +458,7 @@ Report RTL Partitions:
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:28 ; elapsed = 00:00:42 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished Technology Mapping : Time (s): cpu = 00:00:22 ; elapsed = 00:00:33 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -445,7 +482,7 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished IO Insertion : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -458,7 +495,7 @@ Report Check Netlist:
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -470,25 +507,25 @@ Report RTL Partitions:
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -505,47 +542,47 @@ Report Cell Usage:
 |      |Cell   |Count |
 +------+-------+------+
 |1     |BUFG   |     1|
-|2     |CARRY4 |    48|
-|3     |LUT1   |     5|
-|4     |LUT2   |    48|
-|5     |LUT3   |    40|
-|6     |LUT4   |   141|
-|7     |LUT5   |    60|
-|8     |LUT6   |    47|
-|9     |MUXF7  |     2|
-|10    |FDCE   |   266|
-|11    |FDPE   |     1|
-|12    |IBUF   |     7|
-|13    |OBUF   |    17|
+|2     |CARRY4 |    64|
+|3     |LUT1   |    11|
+|4     |LUT2   |    91|
+|5     |LUT3   |    51|
+|6     |LUT4   |   161|
+|7     |LUT5   |    90|
+|8     |LUT6   |    73|
+|9     |FDCE   |   293|
+|10    |FDPE   |     6|
+|11    |IBUF   |     7|
+|12    |OBUF   |    29|
 +------+-------+------+
 
 Report Instance Areas: 
 +------+------------------+--------------+------+
 |      |Instance          |Module        |Cells |
 +------+------------------+--------------+------+
-|1     |top               |              |   683|
+|1     |top               |              |   877|
 |2     |  u_baud_gen      |baud_gen      |    83|
 |3     |  u_deb_next      |debounce      |    58|
 |4     |  u_deb_play      |debounce_0    |    58|
-|5     |  u_deb_prev      |debounce_1    |    59|
-|6     |  u_deb_vol_down  |debounce_2    |    58|
+|5     |  u_deb_prev      |debounce_1    |    58|
+|6     |  u_deb_vol_down  |debounce_2    |    59|
 |7     |  u_deb_vol_up    |debounce_3    |    58|
 |8     |  u_edge_next     |edge_detect   |     2|
 |9     |  u_edge_play     |edge_detect_4 |     2|
 |10    |  u_edge_prev     |edge_detect_5 |     2|
 |11    |  u_edge_vol_down |edge_detect_6 |     2|
 |12    |  u_edge_vol_up   |edge_detect_7 |     2|
-|13    |  u_mp3_ctrl      |mp3_ctrl      |   247|
-|14    |  u_uart_tx       |uart_tx       |    27|
+|13    |  u_mp3_ctrl      |mp3_ctrl      |   334|
+|14    |  u_seg7          |seg7          |    96|
+|15    |  u_uart_tx       |uart_tx       |    26|
 +------+------------------+--------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 9 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:17 ; elapsed = 00:00:29 . Memory (MB): peak = 752.707 ; gain = 171.805
-Synthesis Optimization Complete : Time (s): cpu = 00:00:29 ; elapsed = 00:00:43 . Memory (MB): peak = 752.707 ; gain = 509.301
+Synthesis finished with 0 errors, 0 critical warnings and 7 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:12 ; elapsed = 00:00:21 . Memory (MB): peak = 765.379 ; gain = 183.316
+Synthesis Optimization Complete : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 765.379 ; gain = 522.246
 INFO: [Project 1-571] Translating synthesized netlist
-INFO: [Netlist 29-17] Analyzing 57 Unisim elements for replacement
+INFO: [Netlist 29-17] Analyzing 71 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
@@ -553,10 +590,10 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 INFO: [Common 17-83] Releasing license: Synthesis
-133 Infos, 14 Warnings, 0 Critical Warnings and 0 Errors encountered.
+150 Infos, 7 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:30 ; elapsed = 00:00:47 . Memory (MB): peak = 752.707 ; gain = 522.281
+synth_design: Time (s): cpu = 00:00:25 ; elapsed = 00:00:38 . Memory (MB): peak = 765.379 ; gain = 535.133
 INFO: [Common 17-1381] The checkpoint 'D:/vivadoproject/final_proj/final_proj.runs/synth_1/mp3_top.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file mp3_top_utilization_synth.rpt -pb mp3_top_utilization_synth.pb
-report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.048 . Memory (MB): peak = 752.707 ; gain = 0.000
-INFO: [Common 17-206] Exiting Vivado at Wed Jul  1 21:02:08 2026...
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 765.379 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Wed Jul  1 21:29:43 2026...
